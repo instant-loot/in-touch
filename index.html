@@ -180,7 +180,7 @@ input.bad{border-color:#f87171}
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Nebula. Все права защищены.</div></footer>
+<footer><div class="wrap">Написать нам в Telegram: <a href="https://t.me/nft_phantom_w" target="_blank" rel="noopener" style="color:#c4b5fd;font-weight:600">@nft_phantom_w</a><br>© 2026 Nebula. Все права защищены.</div></footer>
 
 <div class="overlay" id="ov" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -197,7 +197,7 @@ input.bad{border-color:#f87171}
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span>Заявка отправлена. Мы напишем вам в Telegram в течение дня.</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span>Открываем Telegram. Нажмите «Отправить», и заявка придёт нам.</span></div>
 
 <script>
 const items=[
@@ -227,6 +227,8 @@ tg.addEventListener("input",()=>tg.classList.remove("bad"));
 document.getElementById("f").addEventListener("submit",e=>{
   e.preventDefault();
   if(!tg.value.trim()){tg.classList.add("bad");tg.focus();return}
+  const msg="Заявка с сайта Nebula\nУслуга: "+topic.textContent+"\nМой ник: "+tg.value.trim()+(cm.value.trim()?"\nКомментарий: "+cm.value.trim():"");
+  window.open("https://t.me/nft_phantom_w?text="+encodeURIComponent(msg),"_blank","noopener");
   close();e.target.reset();
   toast.classList.add("show");clearTimeout(timer);
   timer=setTimeout(()=>toast.classList.remove("show"),4500);
