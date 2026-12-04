@@ -197,7 +197,7 @@ input.bad{border-color:#f87171}
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span>Открываем Telegram. Нажмите «Отправить», и заявка придёт нам.</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span>Заявка отправлена. Мы свяжемся с вами в Telegram.</span></div>
 
 <script>
 const items=[
@@ -224,11 +224,17 @@ document.getElementById("close").onclick=close;
 ov.addEventListener("click",e=>{if(e.target===ov)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))close()});
 tg.addEventListener("input",()=>tg.classList.remove("bad"));
-document.getElementById("f").addEventListener("submit",e=>{
+document.getElementById("f").addEventListener("submit",async e=>{
   e.preventDefault();
   if(!tg.value.trim()){tg.classList.add("bad");tg.focus();return}
-  const msg="Заявка с сайта Nebula\nУслуга: "+topic.textContent+"\nМой ник: "+tg.value.trim()+(cm.value.trim()?"\nКомментарий: "+cm.value.trim():"");
-  window.open("https://t.me/nft_phantom_w?text="+encodeURIComponent(msg),"_blank","noopener");
+  const data={tg:tg.value.trim(),cm:cm.value.trim(),topic:topic.textContent};
+  try{
+    const r=await fetch("https://royal-rice-66e4.huilacmosnik.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    if(!r.ok) throw new Error();
+  }catch(err){
+    const msg="Заявка с сайта Nebula\nУслуга: "+data.topic+"\nМой ник: "+data.tg+(data.cm?"\nКомментарий: "+data.cm:"");
+    window.open("https://t.me/nft_phantom_w?text="+encodeURIComponent(msg),"_blank","noopener");
+  }
   close();e.target.reset();
   toast.classList.add("show");clearTimeout(timer);
   timer=setTimeout(()=>toast.classList.remove("show"),4500);
